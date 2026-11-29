@@ -120,14 +120,14 @@ export const HEALERS: Healer[] = [
   },
 ];
 
-// Evidence grades across the 184 graded ingredient–condition links (graded in-house; not yet
+// Evidence grades across every graded link (ingredients and practices to conditions) (graded in-house; not yet
 // independently reviewed). Heights are a visual metaphor for grade strength, not for counts.
 export const GRADES = [
-  { name: "Established", count: 4, height: 100, note: "The strongest support" },
-  { name: "Studied", count: 87, height: 76, note: "Research exists, not settled" },
-  { name: "Emerging", count: 59, height: 54, note: "Early research only" },
-  { name: "Minimal", count: 31, height: 34, note: "Very little research" },
-  { name: "None", count: 3, height: 16, note: "No support found" },
+  { name: "Established", count: 7, height: 100, note: "The strongest support" },
+  { name: "Studied", count: 111, height: 76, note: "Research exists, not settled" },
+  { name: "Emerging", count: 96, height: 54, note: "Early research only" },
+  { name: "Minimal", count: 42, height: 34, note: "Very little research" },
+  { name: "None", count: 31, height: 16, note: "No support found" },
 ] as const;
 
-export const GRADE_TOTAL = 184;
+export const GRADE_TOTAL = 287; // updated 2026-11-29: 184 + 103 veteran-condition findings

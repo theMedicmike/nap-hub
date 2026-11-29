@@ -303,7 +303,7 @@ export default async function Database({ searchParams }: { searchParams: Promise
 
                 <div className="at-sec">
                   <h2 className="at-h2">Veteran-priority conditions</h2>
-                  <p className="at-sub">TBI, blast injury, PTSD, and the other conditions this project exists to serve first. None of these eight has a graded finding or a historical record yet. This is the frontier the next research has to claim.</p>
+                  <p className="at-sub">TBI, blast injury, PTSD, and the other conditions this project exists to serve first. Each now has graded findings: natural ingredients and non-drug practices, each with its grade, full safety note and studies. Most grades are low, because veterans’ conditions have been studied far less than they deserve.</p>
                   <ul className="at-grid">{vetConditions.map(condCard)}</ul>
                 </div>
 

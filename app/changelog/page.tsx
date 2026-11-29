@@ -12,7 +12,12 @@ type Entry = { date: string; title: string; body: string; correction?: boolean; 
 // Newest first. Corrections are tagged, never softened or removed.
 const ENTRIES: Entry[] = [
   {
-    date: "Nov 21, 2026", now: true,
+    date: "Nov 29, 2026", now: true,
+    title: "Eight veteran conditions graded",
+    body: "PTSD, traumatic brain injury, blast concussion, tinnitus, service-related chronic pain, Gulf War Illness, combat stress and moral injury, and substance use now carry 103 graded findings on natural ingredients and non-drug practices. Each was drafted from PubMed, every study number was checked against PubMed, and a second reviewer tried to break every grade; 23 grades were changed as a result. Most grades are low, and the database says so. Every study now links to its source, and safety notes are shown in full.",
+  },
+  {
+    date: "Nov 21, 2026",
     title: "Clearer ways in: new menu and six new pages",
     body: "A grouped menu that works on phones, a full footer, and new pages on how grades are decided, who governs NAP, contact, privacy, accessibility, and this changelog. AI-made paintings are now disclosed once, quietly, at the foot of every page.",
   },

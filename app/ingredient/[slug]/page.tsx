@@ -150,7 +150,7 @@ export default async function EntryPage({ params, searchParams }: { params: Prom
     );
   }
 
-  const kind = ent.type === "condition" ? "Condition" : ent.type === "formula" ? "Classical formula" : "Ingredient";
+  const kind = ent.type === "condition" ? "Condition" : ent.type === "formula" ? "Classical formula" : ent.type === "modality" ? "Practice" : "Ingredient";
   const folk = covConns.filter((c) => c.link.relation === "traditionally used for");
   const lab = covConns.filter((c) => c.link.relation === "documented activity (preclinical)");
   const contains = covConns.filter((c) => c.link.relation === "contains");
@@ -204,7 +204,7 @@ export default async function EntryPage({ params, searchParams }: { params: Prom
       )}
 
       {conns.length > 0 && (
-        <Sec id="graded" title={ent.type === "condition" ? "Ingredients graded for this." : "What the research shows."} wide>
+        <Sec id="graded" title={ent.type === "condition" ? "What has been graded for this." : "What the research shows."} wide>
           <p className="db-intro">
             Each finding below carries a grade for how strongly research supports it, the full safety note, and the
             studies it rests on. A grade describes research, not a promise. Graded in-house and not yet independently

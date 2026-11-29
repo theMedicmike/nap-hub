@@ -45,7 +45,7 @@ export default function HowWeGrade() {
             ))}
           </ol>
           <figcaption className="gl-cap">
-            {GRADE_TOTAL} ingredient–condition links graded so far. Graded in-house; not yet independently reviewed.
+            {GRADE_TOTAL} links between ingredients or practices and conditions graded so far. Graded in-house; not yet independently reviewed.
           </figcaption>
         </figure>
       }

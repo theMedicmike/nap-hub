@@ -12,7 +12,7 @@ export const metadata = {
 // The road from a written framework to a proven one. "done" = exists today; "now" = the current step.
 const ROAD: { name: string; plain: string; state: "done" | "now" | "ahead" }[] = [
   { name: "Framework written", plain: "Twelve founding documents, published as drafts and narrated.", state: "done" },
-  { name: "Evidence graded", plain: `${GRADE_TOTAL} ingredient–condition links graded in-house.`, state: "done" },
+  { name: "Evidence graded", plain: `${GRADE_TOTAL} links graded in-house, including eight veteran conditions.`, state: "done" },
   { name: "Pilot designed", plain: "Protocol drafted. Not registered; no one enrolled.", state: "now" },
   { name: "Independent review", plain: "Grades checked by outside clinicians and pharmacists.", state: "ahead" },
   { name: "First outcomes", plain: "The pilot runs and its results are published, favorable or not.", state: "ahead" },
@@ -64,7 +64,7 @@ export default function WhereItStands() {
       <Sec id="not-yet" title="What does not exist yet.">
         <p>
           Outcome data of our own. The integrated framework is a hypothesis assembled from individually studied
-          mechanisms. So far NAP has graded {GRADE_TOTAL} ingredient–condition links ({count("Established")} established,{" "}
+          mechanisms. So far NAP has graded {GRADE_TOTAL} links between ingredients or practices and health conditions ({count("Established")} established,{" "}
           {count("Studied")} studied, {count("Emerging")} emerging, {count("Minimal")} minimal, {count("None")} with no
           support found). That grading was done in-house and has not yet been reviewed by an independent clinician,
           pharmacist, or regulatory attorney. The combined effect, delivered as a complete program, has not yet been

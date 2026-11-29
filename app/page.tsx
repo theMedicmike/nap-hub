@@ -22,7 +22,7 @@ export const metadata = {
 // The honest line, kept in step with /at-a-glance.
 const EXISTS = [
   "Twelve founding documents, published as drafts and narrated",
-  "184 ingredient–condition links graded for strength of evidence (graded in-house)",
+  "287 links between ingredients or practices and health conditions, graded for strength of evidence (graded in-house), including PTSD, TBI and six other veteran conditions",
   "An AI guide that answers from the graded evidence and routes any crisis to 988 or 911",
   "A drafted pilot protocol for veterans, using standard validated questionnaires",
 ];
@@ -68,7 +68,7 @@ export default function Home() {
           <div className="u-wrap garden-wrap">
             <h3 className="garden-h">The evidence garden</h3>
             <p className="garden-sub">
-              {GRADE_TOTAL} ingredient–condition links, graded so far. Taller plants mean stronger evidence. The number is
+              {GRADE_TOTAL} links between ingredients or practices and conditions, graded so far. Taller plants mean stronger evidence. The number is
               how many links landed in each grade.
             </p>
             <Garden />

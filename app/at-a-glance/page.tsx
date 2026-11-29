@@ -63,7 +63,7 @@ const PILLARS: { name: string; what: string; docs: [string, string][] }[] = [
 
 const EXISTS = [
   "Twelve founding documents, published as drafts and narrated",
-  "184 ingredient–condition links graded for strength of evidence (graded in-house)",
+  "287 links between ingredients or practices and health conditions, graded for strength of evidence (graded in-house), including PTSD, TBI and six other veteran conditions",
   "An AI guide that answers from the graded evidence and routes any crisis to 988 or 911",
   "A drafted pilot protocol for veterans, using standard validated questionnaires",
 ];
