@@ -17,6 +17,11 @@ const ENTRIES: Entry[] = [
     body: "PTSD, traumatic brain injury, blast concussion, tinnitus, service-related chronic pain, Gulf War Illness, combat stress and moral injury, and substance use now carry 103 graded findings on natural ingredients and non-drug practices. Each was drafted from PubMed, every study number was checked against PubMed, and a second reviewer tried to break every grade; 23 grades were changed as a result. Most grades are low, and the database says so. Every study now links to its source, and safety notes are shown in full.",
   },
   {
+    date: "Nov 27, 2026",
+    title: "You can now tell NAP if something hurt you",
+    body: "A new page, Report a harm, lets anyone say that something they tried hurt them; a person will read it, and the privacy notice now says what is kept. The guide names a pharmacist or prescriber whenever it names a supplement. Behind the guide, the population and medicine-class warnings inside the 184 safety notes are being drawn out into fields a clinician or pharmacist can approve one by one; none reaches a visitor until it is approved.",
+  },
+  {
     date: "Nov 21, 2026",
     title: "Clearer ways in: new menu and six new pages",
     body: "A grouped menu that works on phones, a full footer, and new pages on how grades are decided, who governs NAP, contact, privacy, accessibility, and this changelog. AI-made paintings are now disclosed once, quietly, at the foot of every page.",
