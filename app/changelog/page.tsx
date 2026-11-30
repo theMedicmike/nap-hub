@@ -12,7 +12,12 @@ type Entry = { date: string; title: string; body: string; correction?: boolean; 
 // Newest first. Corrections are tagged, never softened or removed.
 const ENTRIES: Entry[] = [
   {
-    date: "Nov 29, 2026", now: true,
+    date: "Nov 30, 2026", now: true,
+    title: "The database is open to everyone",
+    body: "The NAP Database no longer needs a view key. Anyone can search every graded finding, read its full safety note and open the studies behind it. The grades are still in-house and not yet independently reviewed, and every page says so.",
+  },
+  {
+    date: "Nov 29, 2026",
     title: "Eight veteran conditions graded",
     body: "PTSD, traumatic brain injury, blast concussion, tinnitus, service-related chronic pain, Gulf War Illness, combat stress and moral injury, and substance use now carry 103 graded findings on natural ingredients and non-drug practices. Each was drafted from PubMed, every study number was checked against PubMed, and a second reviewer tried to break every grade; 23 grades were changed as a result. Most grades are low, and the database says so. Every study now links to its source, and safety notes are shown in full.",
   },

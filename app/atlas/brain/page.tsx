@@ -2,15 +2,12 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Fireflies } from "@/components/universe/Fireflies";
 import { supabaseAdmin } from "@/lib/supabase";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 import Link from "next/link";
 import "../../inner.css";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "The NAP Database — private preview", robots: { index: false, follow: false } };
+export const metadata = { title: "The NAP Database — NAP", description: "Every graded ingredient and practice, side by side with 5,000 years of traditional record. Graded in-house; not yet independently reviewed.", robots: { index: false, follow: false } };
 
-const AUTH_COOKIE = "nap_preview";
 const COOKIE_PATH = "/atlas/brain";
 
 const CATEGORIES = [
@@ -21,22 +18,6 @@ const CATEGORIES = [
   "Pregnancy, child & development", "Pain", "Wounds, injury & first aid", "Energy, fatigue & vitality",
   "Other traditional & practical uses", "General & other",
 ];
-
-async function signIn(formData: FormData): Promise<void> {
-  "use server";
-  const expected = process.env.PREVIEW_KEY ?? "";
-  const key = String(formData.get("key") ?? "");
-  if (!expected || key !== expected) redirect(`${COOKIE_PATH}?bad=1`);
-  const jar = await cookies();
-  jar.set(AUTH_COOKIE, key, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict", path: "/", maxAge: 60 * 60 * 24 * 7 });
-  redirect(COOKIE_PATH);
-}
-async function signOut(): Promise<void> {
-  "use server";
-  const jar = await cookies();
-  jar.delete({ name: AUTH_COOKIE, path: "/" });
-  redirect(COOKIE_PATH);
-}
 
 interface Ent { id: string; type: string; name: string; slug: string; plain_summary: string | null; ingredient_type: string | null; category: string | null; veteran_priority: boolean | null; publish_status: string | null }
 
@@ -105,50 +86,8 @@ function Legend() {
   );
 }
 
-export default async function Database({ searchParams }: { searchParams: Promise<{ bad?: string; q?: string; cat?: string; evidence?: string; vet?: string }> }) {
+export default async function Database({ searchParams }: { searchParams: Promise<{ q?: string; cat?: string; evidence?: string; vet?: string }> }) {
   const sp = await searchParams;
-  const expected = process.env.PREVIEW_KEY ?? "";
-  const jar = await cookies();
-  const authed = Boolean(expected) && jar.get(AUTH_COOKIE)?.value === expected;
-
-  if (!authed) {
-    return (
-      <div className="uv at">
-        <Nav />
-        <main>
-          <header className="ath ath-gate" aria-labelledby="ath-h">
-            <Sky />
-            <Fireflies className="ath-ff" density={0.35} />
-            <div className="u-wrap ath-in">
-              <p className="ath-kicker">The NAP Database, private preview</p>
-              <h1 id="ath-h" className="ath-h1">One database. Every plant, every condition.</h1>
-              <p className="ath-lede">Graded ingredients (review in progress) and a 13,000-plant traditional record, side by side — always clearly labeled which is which. Enter the view key to explore.</p>
-              {sp?.bad && <p className="at-bad" role="alert">That key didn&apos;t match. Try again.</p>}
-              <form action={signIn} className="at-key">
-                <label className="at-sr" htmlFor="at-key-in">View key</label>
-                <input id="at-key-in" name="key" type="password" placeholder="View key" autoComplete="off" />
-                <button className="btn btn-thread" type="submit">Explore</button>
-              </form>
-            </div>
-          </header>
-
-          <section className="at-how" aria-labelledby="at-how-h">
-            <div className="u-wrap">
-              <h2 id="at-how-h" className="at-h2">Two kinds of light, never mixed.</h2>
-              <p className="u-lede">Everything in the Atlas carries one of two labels, so a piece of history is never mistaken for a research finding.</p>
-              <Legend />
-              <p className="at-fine">
-                Graded in-house, not yet independently reviewed by a clinician, pharmacist, or attorney. A grade describes
-                research, not a promise that anything will work for you. Traditional use is not evidence that a remedy works.
-              </p>
-            </div>
-          </section>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
-
   const sb = supabaseAdmin();
   const q = (sp?.q ?? "").trim();
   const cat = sp?.cat ?? "";
@@ -243,7 +182,7 @@ export default async function Database({ searchParams }: { searchParams: Promise
           <Sky />
           <Fireflies className="ath-ff" density={0.3} />
           <div className="u-wrap ath-in">
-            <p className="ath-kicker">The NAP Database, private preview</p>
+            <p className="ath-kicker">The NAP Database</p>
             <h1 id="ath-h" className="ath-h1">One database. Every plant, every condition.</h1>
             <Legend />
             <dl className="at-stats">
@@ -253,7 +192,6 @@ export default async function Database({ searchParams }: { searchParams: Promise
               <div className="at-stat-t"><dt>Traditional records</dt><dd>{coverageLinks.toLocaleString()}</dd></div>
             </dl>
             <p className="at-fine at-fine-hero">Both live here, always clearly labeled. Graded in-house, not yet independently reviewed.</p>
-            <form action={signOut}><button className="btn btn-glass sm" type="submit">Sign out</button></form>
           </div>
         </header>
 

@@ -1,27 +1,22 @@
 import { supabaseAdmin } from "@/lib/supabase";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 import Link from "next/link";
 import { PageShell, Sec } from "@/components/PageShell";
 import "../../pages.css";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "The NAP Database — NAP", robots: { index: false, follow: false } };
-
-const AUTH_COOKIE = "nap_preview";
-const COVERAGE_LIMIT = 60;
-
-async function signIn(formData: FormData): Promise<void> {
-  "use server";
-  const expected = process.env.PREVIEW_KEY ?? "";
-  const key = String(formData.get("key") ?? "");
-  const back = String(formData.get("back") ?? "/atlas/brain");
-  const safeBack = back.startsWith("/ingredient/") || back === "/atlas/brain" ? back : "/atlas/brain";
-  if (!expected || key !== expected) redirect(`${safeBack}?bad=1`);
-  const jar = await cookies();
-  jar.set(AUTH_COOKIE, key, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict", path: "/", maxAge: 60 * 60 * 24 * 7 });
-  redirect(safeBack);
+// Searchable by people now; kept out of search engines until Michael decides on indexing.
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const sb = supabaseAdmin();
+  const { data } = sb ? await sb.from("atlas_entities").select("name,plain_summary").eq("slug", slug).maybeSingle() : { data: null };
+  return {
+    title: data?.name ? `${data.name} — The NAP Database` : "The NAP Database — NAP",
+    description: data?.plain_summary ? String(data.plain_summary).slice(0, 155) : undefined,
+    robots: { index: false, follow: false },
+  };
 }
+
+const COVERAGE_LIMIT = 60;
 
 interface Ent { id: string; type: string; name: string; slug: string; summary: string | null; ingredient_type: string | null; safety_summary: string | null; plain_summary: string | null; also_known_as: string | null; publish_status: string | null; category: string | null; veteran_priority: boolean | null; formula_ingredients: { name: string; role: string | null }[] | null; origin_text: string | null }
 interface Lnk { id: string; from_entity: string; to_entity: string; scientific_tier: string | null; traditional_strength: string | null; safety_note: string | null; status: string; created_at: string | null; last_verified: string | null }
@@ -51,40 +46,8 @@ function wholeSentences(s: string | null): string | null {
 const monthYear = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }) : null;
 
-function Gate({ back, bad }: { back: string; bad: boolean }) {
-  return (
-    <PageShell
-      title="This record is in private preview."
-      lede={
-        <>
-          The NAP Database is open to reviewers while its grades are checked. You can still read{" "}
-          <Link href="/how-we-grade">how every grade is decided</Link>, or <Link href="/ask">ask the guide</Link>, which
-          answers from the same graded evidence.
-        </>
-      }
-    >
-      <Sec id="key" title="Have a view key?">
-        {bad && <p className="db-bad" role="alert">That key didn&apos;t match. Try again.</p>}
-        <form action={signIn} className="db-key">
-          <input type="hidden" name="back" value={back} />
-          <label className="db-sr" htmlFor="db-key-in">View key</label>
-          <input id="db-key-in" name="key" type="password" placeholder="View key" autoComplete="off" />
-          <button className="btn btn-gold" type="submit">Open the record</button>
-        </form>
-      </Sec>
-    </PageShell>
-  );
-}
-
-export default async function EntryPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ bad?: string }> }) {
+export default async function EntryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const sp = await searchParams;
-  const back = `/ingredient/${slug}`;
-  const expected = process.env.PREVIEW_KEY ?? "";
-  const jar = await cookies();
-  const authed = Boolean(expected) && jar.get(AUTH_COOKIE)?.value === expected;
-  if (!authed) return <Gate back={back} bad={Boolean(sp?.bad)} />;
-
   const sb = supabaseAdmin();
   let ent: Ent | null = null;
   const conns: { other: Ent; link: Lnk; asIngredient: boolean }[] = [];
