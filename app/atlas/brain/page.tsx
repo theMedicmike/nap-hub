@@ -6,7 +6,7 @@ import Link from "next/link";
 import "../../inner.css";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "The NAP Database — NAP", description: "Every graded ingredient and practice, side by side with 5,000 years of traditional record. Graded in-house; not yet independently reviewed.", robots: { index: false, follow: false } };
+export const metadata = { title: "The NAP Database — NAP", description: "Every graded ingredient and practice, side by side with 5,000 years of traditional record. Graded in-house; not yet independently reviewed." };
 
 const COOKIE_PATH = "/atlas/brain";
 

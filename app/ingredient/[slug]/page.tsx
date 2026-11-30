@@ -4,15 +4,22 @@ import { PageShell, Sec } from "@/components/PageShell";
 import "../../pages.css";
 
 export const dynamic = "force-dynamic";
-// Searchable by people now; kept out of search engines until Michael decides on indexing.
+// Records with graded evidence are indexed; traditional-record-only stubs are noindex but
+// followable, so search engines judge NAP on its graded work, not on thin pages.
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const sb = supabaseAdmin();
-  const { data } = sb ? await sb.from("atlas_entities").select("name,plain_summary").eq("slug", slug).maybeSingle() : { data: null };
+  const { data } = sb ? await sb.from("atlas_entities").select("id,name,plain_summary,publish_status").eq("slug", slug).maybeSingle() : { data: null };
+  let graded = false;
+  if (sb && data?.id) {
+    const { count } = await sb.from("atlas_links").select("id", { count: "exact", head: true }).not("scientific_tier", "is", null).or(`from_entity.eq.${data.id},to_entity.eq.${data.id}`);
+    graded = (count ?? 0) > 0;
+  }
   return {
     title: data?.name ? `${data.name} — The NAP Database` : "The NAP Database — NAP",
     description: data?.plain_summary ? String(data.plain_summary).slice(0, 155) : undefined,
-    robots: { index: false, follow: false },
+    robots: graded ? { index: true, follow: true } : { index: false, follow: true },
+    alternates: { canonical: `https://napstandard.org/ingredient/${slug}` },
   };
 }
 
